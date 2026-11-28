@@ -18,14 +18,86 @@ A governed, auditable operational agent for automatic invoice reconciliation aga
 3. **Deterministic Math + Structured Reasoning**: Financial arithmetic computed by exact Python code; LLM only for narrative summaries
 4. **Privacy & Audit Trail by Default**: Sensitive fields masked before logging; every decision produces immutable audit record
 
+## Frontend (React + TypeScript + Vite)
+
+A **complete redesign** built for finance professionals — not a generic SaaS template.
+
+### Design Philosophy
+
+| Principle | Implementation |
+|-----------|----------------|
+| **Tables are the hero** | Dense, sortable, expandable tables — cards only for summaries |
+| **Data-first typography** | IBM Plex Sans (UI) + IBM Plex Mono (all IDs, amounts, codes, dates) |
+| **Semantic color only** | Color = state (success/danger/warning/info), never decoration |
+| **No emoji, no ALL CAPS** | Professional typography throughout |
+| **Hairline borders** | 1px borders, restrained shadows (modals only) |
+| **Design token system** | 12 semantic CSS custom properties — change brand in one place |
+
+### Views
+
+| View | Purpose |
+|------|---------|
+| **Dashboard** | Stats cards with trends, recent invoices, top rule failures, audit summary |
+| **Invoices** | Searchable, sortable, paginated table with expandable detail rows |
+| **Review Queue** | Human-in-the-loop: approve/reject escalated invoices with violation context |
+| **Audit Log** | Immutable trail with filters, expandable detail, JSONL export |
+| **Invoice Detail** | Line items, reconciliation result, violations, redacted metadata |
+
+### Tech Stack
+
+- **React 18 + TypeScript + Vite** — fast dev, optimized builds
+- **React Router v6** — client-side routing
+- **Axios** — typed API client with interceptors
+- **Lucide React** — consistent icon system
+- **Vitest + React Testing Library** — unit/component tests
+- **CSS Custom Properties** — zero-runtime design tokens (no Tailwind, no CSS-in-JS)
+
 ## Quickstart
 
-### Installation
+### Backend (Python)
 
 ```bash
 # No external dependencies required - uses Python stdlib only
 cd policy-invoice-reconciler
 python3 main.py --all
+```
+
+### Frontend (React + TypeScript)
+
+```bash
+# From the frontend directory
+cd policy-invoice-reconciler/frontend
+
+# Install dependencies
+npm install
+
+# Start development server (proxies API to backend at localhost:8000)
+npm run dev
+# Frontend runs at http://localhost:3000
+
+# Run tests
+npm test
+
+# Type check
+npx tsc --noEmit
+
+# Production build
+npm run build
+# Output in dist/ — deploy to any static host
+```
+
+### Run Both Together
+
+```bash
+# Terminal 1: Backend
+cd policy-invoice-reconciler
+python3 main.py --server
+# Backend API at http://localhost:8000
+
+# Terminal 2: Frontend
+cd policy-invoice-reconciler/frontend
+npm run dev
+# Frontend at http://localhost:3000 (proxies /api to backend)
 ```
 
 ### Process All Invoices
@@ -162,6 +234,32 @@ policy-invoice-reconciler/
 ├── evals/
 │   └── run_eval.py           # 8-case evaluation suite
 └── main.py                   # CLI runner (+ optional FastAPI)
+
+frontend/                     # React + TypeScript + Vite
+├── src/
+│   ├── index.css             # Design token system (CSS custom properties)
+│   ├── App.tsx               # Routing + Invoice Detail page
+│   ├── main.tsx              # Entry point
+│   ├── components/           # UI components
+│   │   ├── Layout.tsx/.css   # Collapsible sidebar + main layout
+│   │   ├── Dashboard.tsx/.css
+│   │   ├── Invoices.tsx/.css
+│   │   ├── Review.tsx/.css
+│   │   └── Audit.tsx/.css
+│   ├── hooks/
+│   │   └── useInvoices.ts    # Data fetching + mock fallback
+│   ├── api/
+│   │   └── client.ts         # Axios client with interceptors
+│   ├── utils/
+│   │   └── formatters.ts     # Currency, date formatting
+│   ├── types/
+│   │   └── index.ts          # TypeScript types (match backend)
+│   └── tests/                # Vitest + React Testing Library
+├── index.html                # Loads IBM Plex fonts
+├── vite.config.ts
+├── tsconfig.json
+├── package.json
+└── public/favicon.svg
 ```
 
 ## Evaluation Results (8/8 Passing)
