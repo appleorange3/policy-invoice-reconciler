@@ -13,7 +13,7 @@ A governed, auditable operational agent for automatic invoice reconciliation aga
 
 ### Four Core Engineering Principles
 
-1. **Structured Operational Steps (DAOX)**: Workflow breaks into discrete stages—Data Retrieval, Analysis, Output Generation, Execution
+1. **Structured Operational Steps (DAOX)**: Workflow breaks into discrete stages :Data Retrieval, Analysis, Output Generation, Execution
 2. **Bounded Autonomy (Dial, Not Switch)**: Agent operates within written policy limits; any rule violation drops to human review
 3. **Deterministic Math + Structured Reasoning**: Financial arithmetic computed by exact Python code; LLM only for narrative summaries
 4. **Privacy & Audit Trail by Default**: Sensitive fields masked before logging; every decision produces immutable audit record
